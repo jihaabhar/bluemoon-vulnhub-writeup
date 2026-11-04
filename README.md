@@ -1,4 +1,4 @@
-# BlueMoon: 2021 — VulnHub Walkthrough
+# BlueMoon: 2021 : VulnHub Walkthrough
 
 A little while back I decided to pop the **BlueMoon: 2021** box from VulnHub as a way to practice the whole chain such as recon, web enumeration, cred hunting, and privilege escalation. Here are how it went, step by step, with screenshots from my own run.
 
