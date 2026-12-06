@@ -13,6 +13,7 @@ A little while back I decided to pop the **BlueMoon: 2021** box from VulnHub as 
 
 ## 2. RUN ifconfig 
 once the ifconfig run we can see the attacker ip address on eth1
+
 <img width="506" height="446" alt="Screenshot 2026-12-06 182437" src="https://github.com/user-attachments/assets/cc3ea020-20be-4f19-8734-39751e3b5be9" />
 
 ## 3. Finding the box on the network
@@ -211,6 +212,7 @@ Then back in the chroot shell, I appended that public key to root's authorized_k
 echo "ssh-rsa AAAA... najihah@kali" >> /mnt/root/.ssh/authorized_keys
 chmod 700 /mnt/root/.ssh
 chmod 600 /mnt/root/.ssh/authorized_keys
+
 <img width="553" height="197" alt="Screenshot 2026-12-06 193118" src="https://github.com/user-attachments/assets/0ea90fdd-1453-4392-9971-300c15bd943a" />
 <img width="472" height="138" alt="Screenshot 2026-12-06 194959" src="https://github.com/user-attachments/assets/2cf14545-fe6f-4a6c-84b8-5c0a466275e6" />
 
@@ -219,10 +221,12 @@ Testing it from Kali, though, I still got prompted for a password instead of log
 
 ssh -i ~/backdoor_key root@192.168.56.104
 Digging into why, I checked the SSH daemon's config:
+
 <img width="537" height="81" alt="image" src="https://github.com/user-attachments/assets/b1a18034-ef4b-4c01-90f1-6b117fa12502" />
 
 cat /etc/ssh/sshd_config | grep -i permitrootlogin
 #PermitRootLogin prohibit-password
+
 That line was commented out, meaning the server was falling back to its own default rather than explicitly allowing root key-based login. I tried uncommenting/overriding it:
 
 echo "PermitRootLogin yes" >> /etc/ssh/sshd_config
@@ -242,19 +246,18 @@ Turns out the chroot's shell is just busybox sh, not bash there's no history com
 
 I exited back out to jerry's shell to try again somewhere that actually keeps history:
 
-exit
-whoami
-jerry
-history
-history -c && history -w
-cat /dev/null > ~/.bash_history
-history
-The output came back empty even before clearing anything, so there wasn't much of a trail to begin with on this account either possibly because history wasn't being persisted for this session.
+    exit
+    whoami
+    history
+    history -c && history -w
+    cat /dev/null > ~/.bash_history
+    history
+
+The output came back empty even before clearing anything, so there wasn't much of a trail to begin with on this account either. This was possibly because history wasn't being persisted for this session.
 
 <img width="247" height="118" alt="Screenshot 2026-12-06 195248" src="https://github.com/user-attachments/assets/99762641-b3d9-4642-b08f-e2ff2a40eb2f" />
 
 
-ot on the host. It should be treated with the same care as sudo access, not handed out casually.
 - QR codes, steganography, and other "hidden in plain sight" tricks are common in CTF-style boxes like this always worth checking what a stray link or image actually points to.
 
 ---
